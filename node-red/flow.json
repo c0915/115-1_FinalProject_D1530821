@@ -1,0 +1,824 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "智慧水塔監測",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "broker1",
+    "type": "mqtt-broker",
+    "name": "MQTT Broker",
+    "broker": "mqtt.clearsky.idv.tw",
+    "port": "1883",
+    "clientid": "D1530821-nodered",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": ""
+  },
+  {
+    "id": "in1",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "DHT11溫濕度資料",
+    "topic": "D1530821/aita/esp32/watertank/dht11",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 120,
+    "wires": [
+      [
+        "json1",
+        "dbgraw"
+      ]
+    ]
+  },
+  {
+    "id": "json1",
+    "type": "json",
+    "z": "tab1",
+    "name": "JSON解析（溫濕度）",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 370,
+    "y": 120,
+    "wires": [
+      [
+        "dbgjson",
+        "fn1",
+        "fn2"
+      ]
+    ]
+  },
+  {
+    "id": "dbgraw",
+    "type": "debug",
+    "z": "tab1",
+    "name": "原始資料",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 370,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "dbgjson",
+    "type": "debug",
+    "z": "tab1",
+    "name": "完整JSON",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 570,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "fn1",
+    "type": "function",
+    "z": "tab1",
+    "name": "溫度",
+    "func": "msg.payload = Number(msg.payload.temp);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 180,
+    "wires": [
+      [
+        "dbg1",
+        "93f62f622d719f16"
+      ]
+    ]
+  },
+  {
+    "id": "dbg1",
+    "type": "debug",
+    "z": "tab1",
+    "name": "溫度輸出",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 790,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "fn2",
+    "type": "function",
+    "z": "tab1",
+    "name": "濕度",
+    "func": "msg.payload = Number(msg.payload.hum);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 240,
+    "wires": [
+      [
+        "dbg2",
+        "03601e3841ef9954"
+      ]
+    ]
+  },
+  {
+    "id": "dbg2",
+    "type": "debug",
+    "z": "tab1",
+    "name": "濕度輸出",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 790,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "fn3",
+    "type": "function",
+    "z": "tab1",
+    "name": "水面距離",
+    "func": "msg.payload = Number(msg.payload.distance);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 300,
+    "wires": [
+      [
+        "dbg3",
+        "741bd039eabdd987"
+      ]
+    ]
+  },
+  {
+    "id": "dbg3",
+    "type": "debug",
+    "z": "tab1",
+    "name": "水面距離輸出",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 790,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "fn4",
+    "type": "function",
+    "z": "tab1",
+    "name": "水位高度",
+    "func": "msg.payload = Number(msg.payload.water_height);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 360,
+    "wires": [
+      [
+        "dbg4",
+        "8d277dc46ff72ab0"
+      ]
+    ]
+  },
+  {
+    "id": "dbg4",
+    "type": "debug",
+    "z": "tab1",
+    "name": "水位高度輸出",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 790,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "fn5",
+    "type": "function",
+    "z": "tab1",
+    "name": "水位百分比",
+    "func": "msg.payload = Number(msg.payload.water_level);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 420,
+    "wires": [
+      [
+        "dbg5",
+        "6a074d692f1e5678",
+        "2872b98b9034544a"
+      ]
+    ]
+  },
+  {
+    "id": "dbg5",
+    "type": "debug",
+    "z": "tab1",
+    "name": "水位百分比輸出",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 790,
+    "y": 420,
+    "wires": []
+  },
+  {
+    "id": "fn6",
+    "type": "function",
+    "z": "tab1",
+    "name": "水位狀態",
+    "func": "const s = msg.payload.status;\nmsg.payload = s === 'LOW' ? '水位過低' : s === 'HIGH' ? '水位過高' : '水位正常';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 480,
+    "wires": [
+      [
+        "dbg6",
+        "a99f7c1bfb0a1a7a"
+      ]
+    ]
+  },
+  {
+    "id": "dbg6",
+    "type": "debug",
+    "z": "tab1",
+    "name": "水位狀態輸出",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 790,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "out1",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "ESP32控制指令",
+    "topic": "D1530821-nodered/aita/esp32/cmd",
+    "qos": "",
+    "retain": "",
+    "broker": "broker1",
+    "x": 500,
+    "y": 620,
+    "wires": []
+  },
+  {
+    "id": "inj0",
+    "type": "inject",
+    "z": "tab1",
+    "name": "送出 alarm_on",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "alarm_on",
+    "payloadType": "str",
+    "x": 170,
+    "y": 560,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "inj1",
+    "type": "inject",
+    "z": "tab1",
+    "name": "送出 alarm_off",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "alarm_off",
+    "payloadType": "str",
+    "x": 170,
+    "y": 610,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "inj2",
+    "type": "inject",
+    "z": "tab1",
+    "name": "送出 buzzer_on",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "buzzer_on",
+    "payloadType": "str",
+    "x": 170,
+    "y": 660,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "inj3",
+    "type": "inject",
+    "z": "tab1",
+    "name": "送出 buzzer_off",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "buzzer_off",
+    "payloadType": "str",
+    "x": 170,
+    "y": 710,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "1c2e5ec9127d1e03",
+    "type": "ui_tab",
+    "name": "智慧水塔",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "3eb5fa5a8f548ca3",
+    "type": "ui_group",
+    "name": "即時量測",
+    "tab": "1c2e5ec9127d1e03",
+    "order": 1,
+    "disp": true,
+    "width": "12",
+    "collapse": false
+  },
+  {
+    "id": "23ea4cfcc780c7e7",
+    "type": "ui_group",
+    "name": "警報控制",
+    "tab": "1c2e5ec9127d1e03",
+    "order": 2,
+    "disp": true,
+    "width": "12",
+    "collapse": false
+  },
+  {
+    "id": "1d88fe32eb916bc7",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "裝置狀態（LWT）",
+    "topic": "D1530821/aita/esp32/status",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 300,
+    "y": 620,
+    "wires": [
+      [
+        "54c4403c7810b3e6"
+      ]
+    ]
+  },
+  {
+    "id": "2872b98b9034544a",
+    "type": "ui_chart",
+    "z": "tab1",
+    "name": "水位趨勢圖",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 6,
+    "width": "12",
+    "height": "6",
+    "label": "水位百分比趨勢",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "尚無資料",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "1",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useUTC": false,
+    "useOneColor": false,
+    "useDifferentColor": false,
+    "colors": [
+      "#1f77b4"
+    ],
+    "outputs": 1,
+    "useOldStyle": false,
+    "className": "",
+    "x": 900,
+    "y": 460,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a99f7c1bfb0a1a7a",
+    "type": "ui_text",
+    "z": "tab1",
+    "name": "水位狀態文字",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 7,
+    "width": "6",
+    "height": "1",
+    "label": "水位狀態",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 900,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "54c4403c7810b3e6",
+    "type": "ui_text",
+    "z": "tab1",
+    "name": "裝置連線狀態",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 8,
+    "width": "6",
+    "height": "1",
+    "label": "裝置狀態",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 900,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "93f62f622d719f16",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "溫度儀表",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 1,
+    "width": "3",
+    "height": "3",
+    "gtype": "gage",
+    "title": "溫度",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": "0",
+    "max": "50",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "03601e3841ef9954",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "濕度儀表",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 2,
+    "width": "3",
+    "height": "3",
+    "gtype": "gage",
+    "title": "濕度",
+    "label": "%",
+    "format": "{{value}}",
+    "min": "0",
+    "max": "100",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "741bd039eabdd987",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "距離儀表",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 3,
+    "width": "3",
+    "height": "3",
+    "gtype": "gage",
+    "title": "水面距離",
+    "label": "cm",
+    "format": "{{value}}",
+    "min": "0",
+    "max": "200",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "8d277dc46ff72ab0",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "高度儀表",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 4,
+    "width": "3",
+    "height": "3",
+    "gtype": "gage",
+    "title": "水位高度",
+    "label": "cm",
+    "format": "{{value}}",
+    "min": "0",
+    "max": "200",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "6a074d692f1e5678",
+    "type": "ui_gauge",
+    "z": "tab1",
+    "name": "水位儀表",
+    "group": "3eb5fa5a8f548ca3",
+    "order": 5,
+    "width": "3",
+    "height": "3",
+    "gtype": "gage",
+    "title": "水位",
+    "label": "%",
+    "format": "{{value}}",
+    "min": "0",
+    "max": "100",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 900,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "d0f9c13160b200a6",
+    "type": "ui_button",
+    "z": "tab1",
+    "name": "開啟警報",
+    "group": "23ea4cfcc780c7e7",
+    "order": 1,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "label": "開啟警報",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "alarm_on",
+    "payloadType": "str",
+    "topic": "D1530821-nodered/aita/esp32/cmd",
+    "x": 900,
+    "y": 690,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "79e46b49bf5b944a",
+    "type": "ui_button",
+    "z": "tab1",
+    "name": "關閉警報",
+    "group": "23ea4cfcc780c7e7",
+    "order": 2,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "label": "關閉警報",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "alarm_off",
+    "payloadType": "str",
+    "topic": "D1530821-nodered/aita/esp32/cmd",
+    "x": 900,
+    "y": 740,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "b9df9131961679c0",
+    "type": "ui_button",
+    "z": "tab1",
+    "name": "開啟蜂鳴器",
+    "group": "23ea4cfcc780c7e7",
+    "order": 3,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "label": "開啟蜂鳴器",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "buzzer_on",
+    "payloadType": "str",
+    "topic": "D1530821-nodered/aita/esp32/cmd",
+    "x": 900,
+    "y": 790,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "9ae1a9936eb48490",
+    "type": "ui_button",
+    "z": "tab1",
+    "name": "關閉蜂鳴器",
+    "group": "23ea4cfcc780c7e7",
+    "order": 4,
+    "width": "3",
+    "height": "1",
+    "passthru": false,
+    "label": "關閉蜂鳴器",
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "",
+    "payload": "buzzer_off",
+    "payloadType": "str",
+    "topic": "D1530821-nodered/aita/esp32/cmd",
+    "x": 900,
+    "y": 840,
+    "wires": [
+      [
+        "out1"
+      ]
+    ]
+  },
+  {
+    "id": "in2",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "超音波水位資料",
+    "topic": "D1530821/aita/esp32/watertank/distance",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "broker1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 320,
+    "wires": [
+      [
+        "json2"
+      ]
+    ]
+  },
+  {
+    "id": "json2",
+    "type": "json",
+    "z": "tab1",
+    "name": "JSON解析（水位）",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 370,
+    "y": 320,
+    "wires": [
+      [
+        "fn3",
+        "fn4",
+        "fn5",
+        "fn6"
+      ]
+    ]
+  }
+]
