@@ -37,7 +37,8 @@
 
 | Topic | 方向 | Payload 範例 | QoS | Retain | 說明 |
 |---|---|---|---:|---|---|
-| `D1530821/aita/esp32/watertank` | ESP32 → Node-RED | `{"temp":26,"hum":60,"distance":102.5,"water_height":97.5,"water_level":50.0,"status":"NORMAL"}` | 0 | 否 | 每 5 秒發布一筆完整量測 |
+| `D1530821/aita/esp32/dht11` | ESP32 → Node-RED | `{"temp":26,"hum":60"}` | 0 | 否 | 每 5 秒發布一筆完整量測 |
+| `D1530821/aita/esp32/distance` | ESP32 → Node-RED | `{"distance":102.5,"water_height":97.5,"water_level":50.0,"status":"NORMAL"}` | 0 | 否 | 每 5 秒發布一筆完整量測 |
 | `D1530821-nodered/aita/esp32/cmd` | Node-RED → ESP32 | `alarm_off` | 1 | 否 | 控制指令不可遺失，故 QoS 1；Broker 只允許發佈到 `<ClientID>/aita/esp32/#`，Node-RED 的 ClientID 為 `D1530821-nodered` |
 | `D1530821/aita/esp32/status` | ESP32 → Node-RED | `online` / `offline` | 1 | 是 | 上線發布 online；斷線由 LWT 發布 offline，Dashboard 顯示離線 |
 
